@@ -286,16 +286,17 @@ body.intro-lock{overflow:hidden}
 @media (prefers-reduced-motion: no-preference){
 /* Intro sequence (~2s; JS dismisses, CSS auto-dismiss is the no-JS net) */
 .intro{animation:intro-autodismiss .5s ease 3.4s forwards}
-/* Only the emblem animates (transform/opacity, one expo-out curve, so it
-   rises as a single piece). The glow stays a static gradient — animating
+/* Only the emblem animates (opacity + a barely-there scale settle on one
+   expo-out curve — no travel, no drift; Danny: the rise read as a weird
+   move on his phone). The glow stays a static gradient — animating
    a 120vmin layer made mid-range phones drop frames. */
 .intro-mark{animation:intro-mark-in 1.5s cubic-bezier(.16,1,.3,1) both}
 .intro .sheen-band::before{animation:intro-sheen 1.1s ease-in-out .55s both}
 @keyframes intro-autodismiss{to{opacity:0;visibility:hidden}}
-@keyframes intro-mark-in{from{opacity:0;transform:translateY(22px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes intro-mark-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @keyframes intro-sheen{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
 /* Film grain that actually moves, like film — but held still while the
-   intro is up, so its steps() jitter can't hitch the emblem's rise. */
+   intro is up, so its steps() jitter can't hitch the emblem's fade. */
 .grain::after{animation:grain-jitter 1.1s steps(4) infinite}
 body.intro-lock .grain::after,body.intro-lock .frame::before{animation-play-state:paused}
 @keyframes grain-jitter{0%{transform:translate(0,0)}25%{transform:translate(-38px,22px)}50%{transform:translate(24px,-30px)}75%{transform:translate(-14px,-42px)}100%{transform:translate(0,0)}}
