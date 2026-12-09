@@ -27,6 +27,8 @@ const icon = (node, name) => { const u = node.querySelector("use"); if (u) u.set
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 let index = Math.floor(Math.random() * tracks.length); // random starting track, first load only
+let poweredOnce = false; // the power-on moment fires on the first play only
+let scrubbing = false, scrubRatio = 0;
 let favorites = new Set(read("favorites", []));
 let D = null;            // deck refs for the currently routed view (null when the view has no deck)
 let activeWave = [];
@@ -87,6 +89,7 @@ function renderPlaying() {
   $$("[data-play]").forEach(b => { b.setAttribute("aria-label", playing ? "Pause" : "Play"); icon(b, playing ? "pause" : "play"); });
 }
 function renderTimeline() {
+  if (scrubbing) return; // the scrub preview owns the display mid-drag
   const t = tracks[index];
   const d = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : durOf(t);
   const at = audio.currentTime || 0, ratio = d ? Math.min(1, at / d) : 0;
@@ -115,10 +118,16 @@ function renderNow() {
   }
 }
 function select(i, autoplay = false) {
-  index = (i + tracks.length) % tracks.length;
+  const next = (i + tracks.length) % tracks.length;
+  const changed = next !== index || !audio.src;
+  index = next;
   const t = tracks[index];
   audio.src = t.src; audio.load();
   renderNow(); renderWave(); renderTimeline(); renderPlaying();
+  if (changed) { // cartridge swap: cover + title + waveform slide in together
+    const now = $(".now");
+    if (now) { now.classList.remove("swap"); void now.offsetWidth; now.classList.add("swap"); }
+  }
   if (autoplay) play();
 }
 async function play() {
@@ -137,12 +146,56 @@ function step(by, auto = false) {
   if (by < 0 && audio.currentTime > 3) { audio.currentTime = 0; return; }
   select(index + by, !audio.paused);
 }
+/* Waveform scrubbing: the wavebed is a little instrument. Drag across
+   it and an ivory playhead follows the finger while a bubble previews
+   the landing timestamp; release commits the seek. The existing range
+   slider stays for keyboard/AT users. */
+function paintScrub() {
+  const d = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : durOf(tracks[index]);
+  if (D && D.head && D.tip) {
+    D.head.style.left = (scrubRatio * 100) + "%";
+    D.tip.style.left = (scrubRatio * 100) + "%";
+    D.tip.textContent = time(scrubRatio * d);
+  }
+  activeWave.forEach((bar, i) => bar.classList.toggle("past", i < activeWave.length * scrubRatio));
+  const et = $("#elapsed"); if (et) et.textContent = time(scrubRatio * d);
+}
+function bindScrub(bed) {
+  if (!bed || bed.__scrubBound) return;
+  bed.__scrubBound = true;
+  const move = e => {
+    const r = bed.getBoundingClientRect();
+    scrubRatio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    paintScrub();
+  };
+  bed.addEventListener("pointerdown", e => {
+    if (!Number.isFinite(audio.duration) || !audio.duration) return;
+    scrubbing = true; bed.classList.add("scrubbing");
+    try { bed.setPointerCapture(e.pointerId); } catch {}
+    move(e); e.preventDefault();
+  });
+  bed.addEventListener("pointermove", e => { if (scrubbing) move(e); });
+  const end = () => {
+    if (!scrubbing) return;
+    scrubbing = false; bed.classList.remove("scrubbing");
+    if (Number.isFinite(audio.duration)) audio.currentTime = scrubRatio * audio.duration;
+    renderTimeline();
+  };
+  bed.addEventListener("pointerup", end);
+  bed.addEventListener("pointercancel", end);
+}
 /* Bind the deck of the current view. Safe to call after every route swap:
    it only rebuilds UI from current engine state. */
 function bind() {
   const deck = $(".deck");
   if (deck) {
     D = { seek: $("#seek"), wave: $("#wave"), playlist: $("#playlist"), status: $("#player-status") };
+    const bed = $(".wavebed", deck);
+    if (bed) {
+      if (!bed.querySelector(".scrub-head")) bed.append(el("i", "scrub-head"), el("span", "scrub-tip"));
+      D.head = bed.querySelector(".scrub-head"); D.tip = bed.querySelector(".scrub-tip");
+      bindScrub(bed);
+    }
     const vol = $("#vol");
     if (vol) { vol.value = audio.volume; vol.style.setProperty("--pos", audio.volume * 100 + "%"); }
     const volrow = $(".volrow", deck);
@@ -170,7 +223,14 @@ function observeDeck() {
 }
 audio.addEventListener("timeupdate", renderTimeline);
 audio.addEventListener("loadedmetadata", renderTimeline);
-audio.addEventListener("play", renderPlaying);
+audio.addEventListener("play", () => {
+  renderPlaying();
+  if (!poweredOnce) { // the power-on moment: first play only, never delays audio
+    poweredOnce = true;
+    const shell = $(".deck-shell");
+    if (shell) { shell.classList.add("powering"); setTimeout(() => shell.classList.remove("powering"), 800); }
+  }
+});
 audio.addEventListener("pause", renderPlaying);
 audio.addEventListener("ended", () => { renderPlaying(); if (!audio.loop) step(1, true); });
 audio.addEventListener("error", () => { if (D && D.status && audio.src) D.status.textContent = "This audio file couldn't be opened." });
@@ -197,9 +257,10 @@ document.addEventListener("click", e => {
     const t = tracks[index];
     setDialog(t.title, t.credits || t.artist, t.url, "Listen on SoundCloud"); return;
   }
-  if (e.target.closest("#mini-title")) {
-    if (window.__SVP_GO__) window.__SVP_GO__("music");
-    else { const d = $(".deck"); if (d) d.scrollIntoView({ block: "start" }); }
+  if (e.target.closest("#mini-title") || e.target.closest("#mini-cover")) {
+    const d = $(".deck");
+    if (d) d.scrollIntoView({ block: "start", behavior: "smooth" });
+    else if (window.__SVP_GO__) window.__SVP_GO__("music");
   }
 });
 document.addEventListener("input", e => {
