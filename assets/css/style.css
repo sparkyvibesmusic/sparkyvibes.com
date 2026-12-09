@@ -322,3 +322,61 @@ dialog[open]{animation:dialog-in .28s cubic-bezier(.2,.8,.3,1)}
 }
 /* Play-press spark burst particles (spawned by JS, WAAPI-driven) */
 .burst-p{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:70}
+
+/* ——— Feeling refinement pass (Dec 8, 2026): Danny approved the
+   direction tonight — more nostalgic, kinda Y2K modern, warmer,
+   glossier, more alive to touch. Still design-only: no copy, no
+   layout, no new shapes, intro untouched. The crimson deepens and
+   warms, the page floats on a soft shadow, and the pearl objects
+   (deck, mini, dialog) get a real top-light gloss like molded
+   plastic under a lamp; the cover art gets the same sheen inside
+   its own box — the image file is never touched. Static layers
+   apply to everyone; anything that moves stays inside the
+   no-preference gate and the global reduced-motion rule above
+   still flattens it. */
+
+/* Warmer, deeper crimson world, and the page floats */
+body{background:radial-gradient(ellipse 120% 90% at 50% 0,#460b13 0,#2c060b 58%,#201d1d 130%)}
+.frame{background:radial-gradient(ellipse 90% 55% at 86% -10%,rgba(181,29,50,.34),transparent 60%),radial-gradient(ellipse at 39% 4%,#8a1c2a 0,transparent 66%),radial-gradient(ellipse 130% 62% at 50% 118%,rgba(32,29,29,.6),transparent 62%),linear-gradient(132deg,#671420,#430c13 75%);box-shadow:0 28px 70px -20px rgba(8,0,2,.7),0 6px 22px rgba(8,0,2,.4),inset 0 1px 0 rgba(245,232,213,.13)}
+
+/* The deck as a physical object: gloss top-light, a warm bounce
+   off its bottom edge, and a deeper float shadow. Same silhouette,
+   same seam, same pearl — just lit like a real thing. */
+.deck-shell{background:linear-gradient(180deg,rgba(255,253,246,.7) 0,rgba(255,253,246,.14) 30%,rgba(255,253,246,0) 54%),linear-gradient(0deg,rgba(217,148,48,.10),rgba(217,148,48,0) 30%),linear-gradient(165deg,#f9eedb 0,#f5e8d5 57%,#efdbc2 100%);box-shadow:0 32px 46px -12px rgba(14,1,4,.62),0 12px 20px -8px rgba(14,1,4,.42),inset 0 1px 0 #fffdf6,inset 0 -3px 5px rgba(131,23,34,.10)}
+.mini{background:linear-gradient(180deg,#fffaf0 0,#f5e8d5 46%,#eeddc6 100%);box-shadow:0 16px 32px -8px rgba(16,2,5,.66),inset 0 1px 0 #fffdf6}
+dialog{background:linear-gradient(180deg,#fffaf0 0,var(--ivory) 40%);box-shadow:0 24px 60px rgba(14,1,4,.55),inset 0 1px 0 #fffdf6}
+
+/* Cover art gloss: a soft diagonal sheen plus a warm bounce,
+   laid over the artwork box only. */
+.cover{position:relative}
+.cover::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.32) 0,rgba(255,255,255,.07) 34%,rgba(255,255,255,0) 56%),linear-gradient(0deg,rgba(217,148,48,.10),rgba(217,148,48,0) 42%)}
+
+/* Live panel: warmer top light, deeper shadow */
+.live{background:linear-gradient(180deg,rgba(217,148,48,.13) 0,rgba(217,148,48,0) 46%),linear-gradient(180deg,rgba(255,214,170,.05),rgba(255,214,170,0) 60%),#32070d30;box-shadow:inset 0 1px 0 rgba(245,232,213,.13),0 28px 46px -16px rgba(8,0,2,.78)}
+
+/* Warmer ambient breathing light (wider, with a gold shoulder) */
+.frame::before{background:radial-gradient(ellipse 55% 42% at 39% 6%,rgba(198,52,66,.5) 0,transparent 70%),radial-gradient(ellipse 46% 34% at 62% 0,rgba(217,148,48,.20),transparent 70%),radial-gradient(ellipse 42% 32% at 88% 92%,rgba(181,29,50,.34),transparent 70%)}
+
+/* Glossy controls: chunky little Y2K slider thumbs with a lit
+   top, and a warm gloss bloom behind icon hovers. */
+.timeline input::-webkit-slider-thumb,.volrow input::-webkit-slider-thumb{background:radial-gradient(circle at 34% 28%,#c14b58,var(--crimson) 62%,#5f1119);box-shadow:0 2px 5px rgba(67,6,15,.45),inset 0 1px 1px rgba(255,233,199,.55)}
+.timeline input::-moz-range-thumb,.volrow input::-moz-range-thumb{background:radial-gradient(circle at 34% 28%,#c14b58,var(--crimson) 62%,#5f1119);box-shadow:0 2px 5px rgba(67,6,15,.45),inset 0 1px 1px rgba(255,233,199,.55)}
+.live-link svg{transition:transform .25s ease}
+@media(hover:hover) and (pointer:fine){
+.icon:hover{background:radial-gradient(circle at 34% 26%,rgba(255,242,224,.30),rgba(131,23,34,.09) 72%)}
+.primary:hover{box-shadow:inset 0 1px 1px rgba(255,233,199,.5),inset 0 -2px 3px rgba(68,5,13,.55),0 10px 22px rgba(67,6,15,.55),0 0 22px rgba(217,148,48,.28)}
+.live-link:hover svg{transform:translateX(3px)}
+.deck-shell{transition:box-shadow .5s ease}
+.deck-shell:hover{box-shadow:0 36px 52px -12px rgba(14,1,4,.66),0 14px 22px -8px rgba(14,1,4,.45),inset 0 1px 0 #fffdf6,inset 0 -3px 5px rgba(131,23,34,.10)}
+}
+
+@media (prefers-reduced-motion: no-preference){
+/* The breathing light runs a touch warmer and wider (redefines
+   the grand-pass drift, same as that pass redefined the first). */
+@keyframes ambient-drift{from{transform:translate3d(-2%,-1%,0) scale(1.02);opacity:.4}to{transform:translate3d(2%,1.2%,0) scale(1.07);opacity:.62}}
+/* The cover gloss breathes almost imperceptibly while a track
+   actually plays — keyed to the real playback state, like the
+   deck glow and the LED. */
+.is-playing .now .cover::after{animation:cover-sheen 4.6s ease-in-out infinite}
+@keyframes cover-sheen{0%,100%{opacity:.85}50%{opacity:1}}
+}
