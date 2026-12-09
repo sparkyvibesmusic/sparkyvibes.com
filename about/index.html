@@ -13,6 +13,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="intro" id="intro" aria-hidden="true">
+  <span class="intro-glow"></span>
+  <span class="intro-mark emblem-sheen"><img src="/assets/img/emblem-enamel.png" alt=""><span class="sheen-band"></span></span>
+</div>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.4 20 12 7 19.6Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M7 5h3v14H7zm7 0h3v14h-3z"/></symbol>
@@ -68,10 +72,9 @@
   <progress id="mini-progress" max="1" value="0" aria-label="Track progress"></progress>
 </div>
 <audio id="audio" preload="metadata"></audio>
-<dialog id="info-modal" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><form method="dialog"><button class="icon" aria-label="Close">×</button></form></div><p id="dialog-body"></p><a id="dialog-link" hidden rel="noopener" target="_blank"></a></dialog>
 <script src="/assets/js/catalog.js"></script>
 <script src="/assets/data/peaks.js"></script>
-<script src="/assets/js/player.js"></script>
+<script src="/assets/js/deck-player.js"></script>
 <script src="/assets/js/site.js"></script>
 </body>
 </html>

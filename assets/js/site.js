@@ -71,3 +71,39 @@ if (nav && navToggle) {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { menu(false); navToggle.focus(); } });
 }
 })();
+
+/* ——— Startup intro (restored Dec 9, 2026, final build): the original
+   Dec 8 animation, exactly as it stood at commit fc034be after Danny's
+   corrections — the emblem fades in with a .96→1 scale settle and one
+   sheen pass on a deep crimson field. ~2s on full page loads only
+   (the element lives in the shell, outside the routed <main>, so SPA
+   swaps never replay it). Any pointer or key press skips it; a CSS
+   auto-dismiss is the no-JS backstop; reduced-motion users never see
+   it. It never touches the <audio> element. ——— */
+(() => {
+"use strict";
+const intro = document.getElementById("intro");
+if (!intro) return;
+const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+let introGone = false;
+const cleanupIntro = () => {
+  window.removeEventListener("pointerdown", dismissIntro, true);
+  window.removeEventListener("keydown", onIntroKey, true);
+};
+const dismissIntro = () => {
+  if (introGone) return; introGone = true;
+  intro.classList.add("intro-out");
+  document.body.classList.remove("intro-lock");
+  cleanupIntro();
+  setTimeout(() => intro.remove(), 480);
+};
+const onIntroKey = e => { if (e.key === "Escape" || e.key === " " || e.key === "Enter") dismissIntro(); };
+if (reduceMQ.matches) { intro.remove(); }
+else {
+  document.body.classList.add("intro-lock");
+  window.addEventListener("pointerdown", dismissIntro, true);
+  window.addEventListener("keydown", onIntroKey, true);
+  setTimeout(dismissIntro, 2050);
+  setTimeout(() => { if (intro.isConnected) { intro.remove(); document.body.classList.remove("intro-lock"); cleanupIntro(); } }, 4300);
+}
+})();
