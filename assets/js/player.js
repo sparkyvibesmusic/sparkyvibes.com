@@ -22,6 +22,9 @@ const time = (s) => Number.isFinite(s) && s >= 0 ? Math.floor(s / 60) + ":" + St
 const read = (key, fb) => { try { return JSON.parse(localStorage.getItem("sparky:" + key)) ?? fb; } catch { return fb; } };
 const save = (key, val) => { try { localStorage.setItem("sparky:" + key, JSON.stringify(val)); } catch {} };
 const icon = (node, name) => { const u = node.querySelector("use"); if (u) u.setAttribute("href", "#" + name); };
+/* iOS Safari ignores audio.volume writes (hardware buttons only), so a
+   volume slider there is a dead control. Hide the row on iOS entirely. */
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 let index = Math.floor(Math.random() * tracks.length); // random starting track, first load only
 let favorites = new Set(read("favorites", []));
@@ -142,6 +145,8 @@ function bind() {
     D = { seek: $("#seek"), wave: $("#wave"), playlist: $("#playlist"), status: $("#player-status") };
     const vol = $("#vol");
     if (vol) { vol.value = audio.volume; vol.style.setProperty("--pos", audio.volume * 100 + "%"); }
+    const volrow = $(".volrow", deck);
+    if (volrow && isIOS) volrow.style.display = "none";
     renderPlaylist(); renderWave();
   } else D = null;
   renderNow(); renderTimeline(); renderPlaying(); observeDeck();

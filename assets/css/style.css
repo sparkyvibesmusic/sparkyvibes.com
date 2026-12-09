@@ -492,3 +492,111 @@ body{background:radial-gradient(ellipse 120% 90% at 50% 0,#4d0c14 0,#2c060b 55%,
 /* The breathing light runs warmer and wider still. */
 @keyframes ambient-drift{from{transform:translate3d(-2.4%,-1.2%,0) scale(1.03);opacity:.5}to{transform:translate3d(2.4%,1.4%,0) scale(1.09);opacity:.78}}
 }
+
+/* ——— Modern brief pass (Dec 9, 2026): Danny rewrote the brief —
+   "modern site, one nostalgic object." The PAGE is current: flat
+   deep crimson, one clean typeface, smaller headlines, more air,
+   nothing moves. The PLAYER is the one tactile object: warm ivory
+   (not yellow-beige), tighter radius, one soft shadow, a satin red
+   Play button that dips when pressed. The curved seam line is gone
+   (markup removed), the shell is plain. Nostalgia lives in what
+   happens on Play: the button dips, the one warm LED lights, and
+   the real waveform fills. Everything glossy, beige, swept,
+   drifted or breathed from the Dec 6–8 passes is switched off
+   below. Copy and layout structure are unchanged. */
+
+/* Flat world: one deep crimson field, no gradients, no grain,
+   no ambient light layers, no vignette. */
+body{background:#430c14}
+.frame{margin:0 auto;border:0;border-radius:0;box-shadow:none;background:#430c14}
+.grain,.frame::before,.frame::after{display:none!important}
+.sheen-band{display:none!important}
+.intro{display:none!important}
+
+/* One typeface everywhere: the mono accents join the sans. */
+.times,.page-kicker,.fact-grid dt,.live li b,.show-list time,.track-row .row-time{font-family:var(--sans);font-variant-numeric:tabular-nums}
+
+/* Smaller headlines, more breathing room. */
+.brand{font-size:23px}.brand img{height:43px}
+.hero{padding:48px 12px 20px}
+.hero-mark{height:clamp(72px,8vw,104px);filter:drop-shadow(0 8px 14px rgba(16,2,5,.4))}
+.hero h1{font-size:clamp(32px,4.2vw,46px);font-weight:700;letter-spacing:-.03em;margin-top:14px;background-image:none;color:var(--ivory);-webkit-text-fill-color:var(--ivory)}
+.page-head{padding-top:40px}
+.page-title{font-size:clamp(30px,4vw,42px);font-weight:700;background-image:none;color:var(--ivory);-webkit-text-fill-color:var(--ivory)}
+.stack{gap:clamp(28px,3.6vw,44px);padding-top:26px}
+
+/* The player: warm ivory, plain shell, tighter corners, one
+   soft shadow. No seam, no notch, no bevels, no gloss layers. */
+.deck-shell{background:linear-gradient(180deg,#faf2e2,#f6ead3);border-radius:20px;box-shadow:0 24px 48px -14px rgba(18,2,5,.5);padding-top:clamp(26px,3vw,36px)}
+.deck-shell::before,.deck-shell::after{display:none!important}
+.deck-shell:hover{box-shadow:0 24px 48px -14px rgba(18,2,5,.5)}
+.mini{background:#f6ead3;box-shadow:0 12px 28px rgba(14,1,4,.5)}
+dialog{background:var(--ivory);box-shadow:0 24px 60px rgba(14,1,4,.5)}
+
+/* Cover art: no gloss, no sweep — it stays the darkest, moodiest
+   thing on the screen, with one quiet ring and shadow. */
+.cover::before,.cover::after{display:none!important}
+.cover{box-shadow:inset 0 0 0 1px rgba(255,234,213,.14),0 6px 16px rgba(30,5,9,.35)}
+.is-playing .now .cover{box-shadow:inset 0 0 0 1px rgba(255,234,213,.14),0 6px 16px rgba(30,5,9,.35)}
+.now .cover:hover{transform:none}
+
+/* Waveform: flat crimson bars in a plain bed. They fill as the
+   track plays — that fill is the motion, nothing else moves. */
+.wavebed{background:rgba(131,23,34,.05);box-shadow:none;border-radius:10px}
+.wave .bar{background:var(--crimson)}
+.is-playing .wave .bar.past{animation:none}
+
+/* Play button: satin, not glossy. A matte crimson disc with one
+   soft shadow; pressing it dips it, like a real button. */
+.primary{width:64px;height:64px;background:linear-gradient(180deg,#a82636,#8a1b27);border:1px solid #70141f;box-shadow:0 3px 9px rgba(67,6,15,.38),inset 0 1px 0 rgba(255,240,214,.28);transition:transform .08s ease,box-shadow .08s ease}
+.primary::after{display:none!important}
+.primary:hover{background:linear-gradient(180deg,#b02c3d,#8a1b27);transform:none;box-shadow:0 3px 9px rgba(67,6,15,.38),inset 0 1px 0 rgba(255,240,214,.28)}
+.primary:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(67,6,15,.4),inset 0 1px 3px rgba(50,3,9,.35)}
+.mini .primary{width:39px;height:39px}
+.is-playing .mini .primary{animation:none}
+
+/* Sliders: plain small knobs, no gloss domes, no rings. */
+.timeline input::-webkit-slider-runnable-track,.volrow input::-webkit-slider-runnable-track{box-shadow:none}
+.timeline input::-moz-range-track,.volrow input::-moz-range-track{box-shadow:none}
+.timeline input::-webkit-slider-thumb,.volrow input::-webkit-slider-thumb{height:12px;width:12px;margin-top:-5px;background:var(--crimson);border:none;box-shadow:0 1px 3px rgba(30,5,9,.35)}
+.timeline input::-moz-range-thumb,.volrow input::-moz-range-thumb{height:12px;width:12px;background:var(--crimson);border:none;box-shadow:0 1px 3px rgba(30,5,9,.35)}
+.timeline input:hover::-webkit-slider-thumb,.volrow input:hover::-webkit-slider-thumb{box-shadow:0 1px 3px rgba(30,5,9,.35)}
+.timeline input:active::-webkit-slider-thumb,.volrow input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.timeline input:active::-moz-range-thumb,.volrow input:active::-moz-range-thumb{transform:scale(1.15)}
+
+/* Controls and rows: quiet. Hover is a flat tint, no lifts,
+   no slides, no glows. */
+.icon{transition:background-color .15s ease}
+.icon:hover{transform:none;background:rgba(131,23,34,.08)}
+.mast .icon:hover,.footer .icon:hover{box-shadow:none;background:rgba(245,232,213,.1)}
+.deck .icon:hover{box-shadow:none}
+.track-row{transition:background-color .15s ease}
+.track-row:hover{transform:none}
+.track-row:hover .cover{transform:none}
+.live li:hover{transform:none}
+.socials .icon:hover{box-shadow:none}
+.foot-rule:hover img{transform:none}
+.hero .emblem-sheen:hover img{transform:none}
+
+/* Live panel: flat and quiet on the crimson field. */
+.live{background:rgba(24,3,7,.28);box-shadow:none}
+
+/* Nothing moves before Play: every ambient loop from the earlier
+   passes is off, for every user. (The global reduced-motion rule
+   still applies on top of this.) */
+.hero .emblem-sheen{animation:none}
+.hero .emblem-sheen::after{display:none}
+.is-playing .playing-led{animation:none}
+.is-playing .deck-shell::after{opacity:0}
+[data-play]:active{animation:none}
+main.view-enter{animation:none}
+.rv{opacity:1!important;transform:none!important}
+dialog[open]{animation:none}
+
+@media(max-width:830px){
+.hero{padding:30px 10px 8px}.hero-mark{height:80px}.hero h1{font-size:36px}
+.page-head{padding-top:28px}.page-title{font-size:34px}
+.primary{width:56px;height:56px}.primary svg{width:28px;height:28px}
+.deck-shell{border-radius:18px}
+}
+@media(max-width:345px){.hero h1{font-size:31px}.transport .primary{width:50px;height:50px}}
