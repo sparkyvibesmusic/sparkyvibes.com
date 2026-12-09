@@ -380,3 +380,115 @@ dialog{background:linear-gradient(180deg,#fffaf0 0,var(--ivory) 40%);box-shadow:
 .is-playing .now .cover::after{animation:cover-sheen 4.6s ease-in-out infinite}
 @keyframes cover-sheen{0%,100%{opacity:.85}50%{opacity:1}}
 }
+
+/* ——— Bolder pass (Dec 8, 2026, late): Danny saw the feeling
+   refinement live and said it "looks damn near the same" — this
+   pass keeps the exact same direction (nostalgic Y2K modern,
+   gloss, warmth, life) with the volume turned up until a returning
+   visitor sees it on page open: chrome gloss on the pearl shell,
+   a slow light sweep across the deck and the cover art that runs
+   whether or not music is playing, chunkier glossy controls that
+   answer the hand, deeper contrast, stronger grain, a wider
+   pointer light. Still design-only: no copy, no layout, no hero
+   sizing, no show list, no new shapes, no imagery touched, the
+   intro sequence is exactly as it was. Static layers apply to
+   everyone; every sweep and loop lives inside the
+   prefers-reduced-motion: no-preference gate, and the global
+   reduced-motion rule above still flattens everything. */
+
+/* Richer, deeper world: warmer crimson core, darker falloff at
+   the frame's edges (a baked-in vignette in the frame's own
+   background, so it costs no extra layer), stronger film grain. */
+body{background:radial-gradient(ellipse 120% 90% at 50% 0,#4d0c14 0,#2c060b 55%,#171415 130%)}
+.frame{background:radial-gradient(ellipse 90% 55% at 86% -10%,rgba(181,29,50,.38),transparent 60%),radial-gradient(ellipse at 39% 4%,#93202f 0,transparent 66%),radial-gradient(ellipse 130% 62% at 50% 118%,rgba(23,20,21,.66),transparent 62%),radial-gradient(ellipse 118% 96% at 50% 46%,transparent 58%,rgba(16,1,4,.42) 100%),linear-gradient(132deg,#6d1521,#430c13 75%)}
+.grain{opacity:.28}
+
+/* The deck as molded Y2K plastic: a hard top gloss band, a lit
+   rim, a warm bounce, and a float shadow you can see across the
+   room. Same silhouette, same seam, same pearl. */
+.deck-shell{background:linear-gradient(180deg,rgba(255,254,248,.92) 0,rgba(255,253,246,.34) 22%,rgba(255,253,246,0) 46%),linear-gradient(0deg,rgba(217,148,48,.14),rgba(217,148,48,0) 30%),linear-gradient(165deg,#faefdd 0,#f5e8d5 57%,#eed9bd 100%);box-shadow:0 36px 54px -12px rgba(12,1,3,.68),0 14px 24px -8px rgba(12,1,3,.45),inset 0 2px 1px #fffefa,inset 0 0 0 1px rgba(255,253,246,.4),inset 0 -3px 6px rgba(131,23,34,.12)}
+/* The sweep layer: a static top gloss (layer 1) plus a soft light
+   band (layer 2, oversized) whose background-position the
+   no-preference block below drifts across the shell. Backgrounds
+   clip to the shell's own box, so the band can never spill onto
+   the page; the seam and controls paint above it in tree order. */
+.deck-shell::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,0) 24%),linear-gradient(105deg,transparent 42%,rgba(255,255,255,.30) 50%,transparent 58%);background-size:100% 100%,260% 100%;background-position:0 0,0% 0;background-repeat:no-repeat}
+
+/* Cover art: brighter static gloss, plus a sweeping band carried
+   on ::before (the box already clips it). The band runs on the
+   playlist covers too, offset, so the whole deck shimmers as one
+   object. Image files untouched, as always. */
+.cover::after{background:linear-gradient(155deg,rgba(255,255,255,.42) 0,rgba(255,255,255,.10) 32%,rgba(255,255,255,0) 54%),linear-gradient(0deg,rgba(217,148,48,.13),rgba(217,148,48,0) 42%)}
+.cover::before{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:52%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32) 50%,transparent);transform:translateX(-190%) skewX(-16deg)}
+.track-row .cover::before{animation-delay:1.4s}
+
+/* Play button: a real gloss dome — lit top half, deep bevel,
+   a pearl rim — that presses like a physical button. */
+.primary{background:linear-gradient(180deg,rgba(255,244,224,.42) 0,rgba(255,244,224,.06) 44%,rgba(255,244,224,0) 60%),radial-gradient(ellipse at 35% 16%,#b53a47 0,#8a1b27 45%,#64121b 86%);box-shadow:inset 0 2px 2px rgba(255,240,214,.65),inset 0 -3px 5px rgba(50,3,9,.65),inset 0 0 0 1px rgba(255,220,190,.22),0 10px 22px rgba(67,6,15,.5);transition:transform .16s ease,box-shadow .25s ease}
+.primary:active{transform:scale(.93);box-shadow:inset 0 2px 6px rgba(50,3,9,.55),inset 0 -1px 2px rgba(255,240,214,.3),0 4px 10px rgba(67,6,15,.45)}
+
+/* Chunky glossy slider thumbs with a lit top and a soft ring,
+   on both the timeline and the volume row. */
+.timeline input::-webkit-slider-runnable-track,.volrow input::-webkit-slider-runnable-track{box-shadow:inset 0 1px 1px rgba(67,6,15,.28)}
+.timeline input::-moz-range-track,.volrow input::-moz-range-track{box-shadow:inset 0 1px 1px rgba(67,6,15,.28)}
+.timeline input::-webkit-slider-thumb,.volrow input::-webkit-slider-thumb{height:16px;width:16px;margin-top:-7px;background:radial-gradient(circle at 34% 26%,#e08894,var(--crimson) 58%,#571019);box-shadow:0 3px 7px rgba(67,6,15,.5),0 0 0 3px rgba(131,23,34,.14),inset 0 1px 1px rgba(255,240,214,.7);transition:transform .15s ease,box-shadow .2s ease}
+.timeline input::-moz-range-thumb,.volrow input::-moz-range-thumb{height:16px;width:16px;background:radial-gradient(circle at 34% 26%,#e08894,var(--crimson) 58%,#571019);box-shadow:0 3px 7px rgba(67,6,15,.5),0 0 0 3px rgba(131,23,34,.14),inset 0 1px 1px rgba(255,240,214,.7);transition:transform .15s ease,box-shadow .2s ease}
+.timeline input:hover::-webkit-slider-thumb,.volrow input:hover::-webkit-slider-thumb{box-shadow:0 3px 8px rgba(67,6,15,.5),0 0 0 3px rgba(131,23,34,.16),0 0 14px rgba(217,148,48,.4),inset 0 1px 1px rgba(255,240,214,.75)}
+
+/* Waveform bed gets a lit top edge, like a recess in lit plastic. */
+.wavebed{box-shadow:inset 0 2px 4px rgba(131,23,34,.18),inset 0 1px 0 rgba(255,253,246,.65),inset 0 -1px 0 #fff9eb}
+
+/* Icon buttons lift and glow a touch more under the hand. */
+.icon{transition:background-color .18s ease,transform .16s ease,box-shadow .25s ease}
+
+/* Live panel + mini-player: the same lit-plastic treatment. */
+.live{background:linear-gradient(180deg,rgba(217,148,48,.18) 0,rgba(217,148,48,0) 42%),linear-gradient(180deg,rgba(255,220,180,.08),rgba(255,220,180,0) 55%),#32070d30;box-shadow:inset 0 1px 0 rgba(255,240,214,.18),inset 0 0 0 1px rgba(245,232,213,.05),0 32px 52px -16px rgba(6,0,2,.82)}
+.mini{background:linear-gradient(180deg,#fffcf4 0,#f7ecd9 42%,#ecdabd 100%);box-shadow:0 20px 38px -8px rgba(10,1,3,.72),inset 0 2px 0 #fffefa,inset 0 -2px 3px rgba(131,23,34,.12)}
+
+/* Pointer light: wider and warmer — it washes the hero as the
+   pointer moves (JS already drives --mx/--my on the frame). */
+.frame::after{background:radial-gradient(760px circle at var(--mx,50%) var(--my,-10%),rgba(224,160,60,.19),rgba(181,29,50,.07) 42%,transparent 68%)}
+
+/* Hero emblem presence: a deeper drop shadow with a warm halo. */
+.hero-mark{filter:drop-shadow(0 10px 10px rgba(20,2,5,.55)) drop-shadow(0 0 22px rgba(217,148,48,.18))}
+
+/* Titles as lit pearl: a vertical ivory gradient clipped to the
+   glyphs — the words themselves are untouched. Guarded so any
+   engine without background-clip:text keeps the flat ivory. */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.hero h1,.page-title{background-image:linear-gradient(180deg,#fffaf0 0,#f5e8d5 52%,#e0c49e 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+
+/* Track rows answer with a small slide as well as the tint. */
+.track-row{transition:background-color .15s ease,transform .2s ease}
+
+@media(hover:hover) and (pointer:fine){
+.icon:hover{transform:translateY(-2px) scale(1.07)}
+.deck .icon:hover{box-shadow:0 8px 16px -6px rgba(131,23,34,.42)}
+.mast .icon:hover,.footer .icon:hover{box-shadow:0 8px 16px -6px rgba(217,148,48,.42)}
+.primary:hover{transform:scale(1.05);box-shadow:inset 0 2px 2px rgba(255,240,214,.7),inset 0 -3px 5px rgba(50,3,9,.6),inset 0 0 0 1px rgba(255,220,190,.26),0 14px 26px rgba(67,6,15,.55),0 0 26px rgba(217,148,48,.35)}
+.deck-shell{transition:box-shadow .5s ease}
+.deck-shell:hover{box-shadow:0 42px 60px -12px rgba(12,1,3,.72),0 16px 26px -8px rgba(12,1,3,.48),inset 0 2px 1px #fffefa,inset 0 0 0 1px rgba(255,253,246,.4),inset 0 -3px 6px rgba(131,23,34,.12)}
+.track-row:hover{transform:translateX(3px)}
+.now .cover{transition:transform .35s ease,box-shadow .6s ease}
+.now .cover:hover{transform:translateY(-3px) rotate(-1deg)}
+}
+
+@media (prefers-reduced-motion: no-preference){
+/* The deck sweep: the band crosses in the first ~2.3s of a 9s
+   cycle, then the shell rests — a lamp passing, not a loop that
+   shouts. Transform/opacity/background-position only. */
+.deck-shell::before{animation:deck-sheen 9s ease-in-out infinite}
+@keyframes deck-sheen{0%{background-position:0 0,0% 0}26%{background-position:0 0,100% 0}100%{background-position:0 0,100% 0}}
+/* The cover sweep: same rhythm, slightly ahead of the deck so
+   the light reads as travelling across the whole player. */
+.cover::before{animation:cover-sweep 8s ease-in-out infinite}
+@keyframes cover-sweep{0%{transform:translateX(-190%) skewX(-16deg)}24%{transform:translateX(330%) skewX(-16deg)}100%{transform:translateX(330%) skewX(-16deg)}}
+/* Reveals travel further and settle slower — presence, not pop. */
+.rv{transform:translateY(30px) scale(.985);transition:opacity .85s ease var(--rvd,0s),transform .85s cubic-bezier(.22,.8,.3,1) var(--rvd,0s)}
+/* Route change rises deeper (redefines the grand-pass view-in,
+   same as that pass redefined the first one). */
+@keyframes view-in{from{opacity:0;transform:translateY(22px) scale(.996)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* The breathing light runs warmer and wider still. */
+@keyframes ambient-drift{from{transform:translate3d(-2.4%,-1.2%,0) scale(1.03);opacity:.5}to{transform:translate3d(2.4%,1.4%,0) scale(1.09);opacity:.78}}
+}
