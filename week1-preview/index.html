@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sparky Vibes</title>
+<meta name="description" content="Sparky Vibes — Not For Lovers and Lost (Take A Look).">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Startup splash: his exact emblem on deep crimson. Static, quick fade, tap to skip. -->
+<div id="splash" role="presentation" aria-hidden="true">
+  <img src="assets/img/emblem-enamel.png" alt="" width="310" height="436">
+</div>
+
+<header class="site-head">
+  <img class="head-emblem" src="assets/img/emblem-enamel.png" alt="" width="310" height="436">
+  <span class="head-name">Sparky Vibes</span>
+</header>
+
+<main>
+  <!-- The deck: one pearl shell, one angled corner, one smoked window. -->
+  <div class="deck-wrap">
+    <section class="deck" aria-label="Player">
+      <div class="window" id="window">
+        <div class="win-top">
+          <img id="cover" class="cover" src="assets/img/cover-not-for-lovers.jpg" alt="Cover art" width="500" height="500">
+          <div class="meta">
+            <div class="counter" id="counter">01 / 02</div>
+            <h1 class="track-title" id="trackTitle">Not For Lovers</h1>
+            <p class="track-artist">Sparky Vibes</p>
+          </div>
+          <div class="status">
+            <span class="led" id="led" aria-hidden="true"></span>
+            <span class="status-text" id="statusText">READY</span>
+          </div>
+        </div>
+
+        <div class="wave" id="wave" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <svg id="waveSvg" viewBox="0 0 560 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="playhead" id="playhead" hidden></div>
+          <div class="scrub-bubble" id="scrubBubble" hidden>00:00</div>
+        </div>
+
+        <div class="timer-row">
+          <span id="tCur">00:00</span>
+          <span id="tDur">02:12</span>
+        </div>
+        <div class="power-light" id="powerLight" aria-hidden="true"></div>
+      </div>
+
+      <div class="controls">
+        <button class="play-btn" id="playBtn" type="button" aria-label="Play">
+          <svg class="ic ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ic ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <span class="play-label" id="playLabel">PLAY</span>
+        </button>
+        <div class="rocker" role="group" aria-label="Previous and next track">
+          <button class="rocker-btn" id="prevBtn" type="button" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>
+          </button>
+          <button class="rocker-btn" id="nextBtn" type="button" aria-label="Next track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6v12l10.5-6z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Cartridge tabs -->
+  <section class="tracks" aria-label="Tracks">
+    <h2>Tracks</h2>
+    <button class="cart is-active" type="button" data-track="0">
+      <span class="cart-num">01</span>
+      <span class="cart-thumb"><img src="assets/img/cover-not-for-lovers.jpg" alt="" width="500" height="500"></span>
+      <span class="cart-name">Not For Lovers</span>
+      <span class="cart-dur">2:12</span>
+      <svg class="cart-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="cart" type="button" data-track="1">
+      <span class="cart-num">02</span>
+      <span class="cart-thumb"><img src="assets/img/cover-lost-take-a-look.jpg" alt="" width="500" height="500"></span>
+      <span class="cart-name">Lost (Take A Look)</span>
+      <span class="cart-dur">2:36</span>
+      <svg class="cart-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </section>
+
+  <!-- Confirmed shows only -->
+  <section class="live" aria-label="Live shows">
+    <div class="live-head">
+      <h2>Live</h2>
+      <span class="live-month">DECEMBER 2026</span>
+    </div>
+    <ul class="shows">
+      <li>
+        <span class="show-date">DEC&nbsp;10</span>
+        <span class="show-main">
+          <span class="show-name">Magnificent Mic Nights</span>
+          <span class="show-venue">Stadium Sports Bar</span>
+        </span>
+      </li>
+      <li>
+        <span class="show-date">DEC&nbsp;15</span>
+        <span class="show-main">
+          <span class="show-name">Verses</span>
+          <span class="show-venue">Addis Ethiopian Restaurant</span>
+        </span>
+      </li>
+      <li>
+        <span class="show-date">DEC&nbsp;18</span>
+        <span class="show-main">
+          <span class="show-name">Trash Barz Variety Show</span>
+          <span class="show-venue">The Loft at the Hofheimer Building</span>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="site-foot">
+    <a href="mailto:loudsoundjunkie@gmail.com">loudsoundjunkie@gmail.com</a>
+  </footer>
+</main>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="assets/data/peaks.js"></script>
+<script src="assets/js/player.js"></script>
+</body>
+</html>
